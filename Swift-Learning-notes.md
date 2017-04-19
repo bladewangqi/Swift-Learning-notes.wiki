@@ -92,12 +92,14 @@ We can use shorthand of closure to write the code like [1, 2, 3].map { $0 * 2 }.
 * If the last argument to a function is a closure expression, you can move the expression outside the parenthesis of the function call. This trailing closure syntax is nice if you have a multi-line closure expression, as it more closely resembles a regular function definition or other block statement such as if (expr){ }.
 * Finally, if a function has no arguments other than a closure expression, you can leave off the parentheses after the function name altogether.
 Using each of the above rules, we can boil down the expression to the form above:
+```javascript
 [1, 2, 3].map( { (i: Int) -> Int in return i * 2 } ) 
 [1, 2, 3].map( { i in return i * 2 } ) 
 [1, 2, 3].map( { i in i * 2 } )
 [1, 2, 3].map( { $0 * 2 } ) 
 [1, 2, 3].map() { $0 * 2 } 
 [1, 2, 3].map { $0 * 2 }
+```
 ## Memory
 ### weak vs. unowned
 * A weak variable always needs to be defined using var and optional types.
