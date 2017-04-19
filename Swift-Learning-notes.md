@@ -80,7 +80,24 @@ let a = [1, 2, 3, 4].map(doubler)
 let doubler = { (i: Int) -> Int in return i*2 } 
 // doubler can be used just the same way as before
 [1, 2, 3].map(doubler)
+// That's the quick functions pass to map, shorter format but totally equivalent 
+[1, 2, 3].map { $0 * 2 } 
+// 'a' now contains [2, 4, 6]
 ```
+We can use shorthand of closure to write the code like [1, 2, 3].map { $0 * 2 }. This looks very different because we’ve leveraged several features of Swift to make code more concise. Here they are one by one:
+* If you are passing the closure in as an argument and that’s all you need it for, there’s no need to store it in a local variable first. Think of this like passing in a numeric expression, such as 5*i, to a function that takes an Int as a parameter.
+* If the compiler can infer a type from the context, you don’t need to specify it. In our example, the function passed to map takes an Int (inferred from the type of the array elements) and returns an Int (inferred from the type of the multiplication expression).
+* If the closure expression’s body contains just a single expression, it will automatically return the value of the expression, and you can leave off the return.
+* Swift automatically provides shorthand names for the arguments to the function — $0 for the first, $1 for the second, etc.
+* If the last argument to a function is a closure expression, you can move the expression outside the parenthesis of the function call. This trailing closure syntax is nice if you have a multi-line closure expression, as it more closely resembles a regular function definition or other block statement such as if (expr){ }.
+* Finally, if a function has no arguments other than a closure expression, you can leave off the parentheses after the function name altogether.
+Using each of the above rules, we can boil down the expression to the form above:
+[1, 2, 3].map( { (i: Int) -> Int in return i * 2 } ) 
+[1, 2, 3].map( { i in return i * 2 } ) 
+[1, 2, 3].map( { i in i * 2 } )
+[1, 2, 3].map( { $0 * 2 } ) 
+[1, 2, 3].map() { $0 * 2 } 
+[1, 2, 3].map { $0 * 2 }
 ## Memory
 ### weak vs. unowned
 * A weak variable always needs to be defined using var and optional types.
