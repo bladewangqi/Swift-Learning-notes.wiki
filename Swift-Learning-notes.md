@@ -70,6 +70,17 @@ g(2) // will print "running total is now 4"
 // captured version of counter.
 f(2) // will print "running total is now 9"
 ```
+### Functions can be declared using the { } syntax for closure expressions.
+In Swift, you can declare functions in two ways. One is with the func keyword. The other way is to use a "closure expression". Functions declared as closure expressions can be thought of as function “literals”.
+```javascript
+func doubler(i: Int) -> Int { return i * 2 } 
+// The following runs doubler on each number, returning a new array of the results.
+let a = [1, 2, 3, 4].map(doubler) 
+// `a` now contains [2, 4, 6, 8].
+let doubler = { (i: Int) -> Int in return i*2 } 
+// doubler can be used just the same way as before
+[1, 2, 3].map(doubler)
+```
 ## Memory
 ### weak vs. unowned
 * A weak variable always needs to be defined using var and optional types.
