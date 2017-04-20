@@ -109,7 +109,7 @@ Using each of the above rules, we can boil down the expression to the form above
 ### inout
 If you want a function to modify a parameter’s value, and you want those changes to persist after the function call has ended, define that parameter as an in-out parameter instead. You write an in-out parameter by placing the inout keyword right before a parameter’s type. An in-out parameter has a value that is passed in to the function, is modified by the function, and is passed back out of the function to replace the original value. inout is pass-by-value-and-copy-back, not pass-by-reference.
 ```javascript
-func swapTwoInts(_ a: inout Int, _ b: inout Int) {
+func swapTwoInts(inout a: Int, inout b: Int) {
     let temporaryA = a
     a = b
     b = temporaryA
