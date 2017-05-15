@@ -176,4 +176,19 @@ struct IntStack: Container {
     }
 }
 ```
-
+### @autoclosure
+We can use the @autoclosure attribute to automatically create a closure around an argument.
+```javascript
+func and(l: Bool, @autoclosure _ r: () -> Bool) -> Bool { 
+    guard l else { return false } 
+    return r() 
+}
+// Before using @autoclosure key word
+if and(!evens.isEmpty, { evens[0] > 10 }) { 
+    // Perform some work 
+}
+// After using @autoclosure key word
+if and(!evens.isEmpty, evens[0] > 10) {
+    // Perform some work 
+}
+```
