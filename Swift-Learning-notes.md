@@ -192,3 +192,4 @@ if and(!evens.isEmpty, evens[0] > 10) {
     // Perform some work 
 }
 ```
+### @noescape
